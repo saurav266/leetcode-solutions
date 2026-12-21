@@ -1,11 +1,11 @@
 class Solution {
-    public int maxProfit(int[] nums) {
-        int n= nums.length;
+    public int maxProfit(int[] prices) {
+        int n= prices.length;
         int maxPro=0;
-        int price=Integer.MAX_VALUE;
+        int p=Integer.MAX_VALUE;
         for(int i=0;i<n;i++){
-            price=Math.min(price,nums[i]);
-            maxPro=Math.max(maxPro,nums[i]-price);
+            p= Math.min(p,prices[i]);
+            maxPro=Math.max(maxPro,prices[i]-p);
         }
         return maxPro;
     }
