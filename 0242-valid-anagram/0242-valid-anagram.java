@@ -4,20 +4,10 @@ class Solution {
         Map<Character,Integer> mp1= new HashMap<>();
         Map<Character,Integer> mp2= new HashMap<>();
         for(char ch : s.toCharArray()){
-            if(mp1.containsKey(ch)){
-                mp1.put(ch,mp1.get(ch)+1);
-            }
-            else{
-                mp1.put(ch,1);
-            }
+            mp1.put(ch,mp1.getOrDefault(ch,0)+1);
         }
         for(char ch : t.toCharArray()){
-            if(mp2.containsKey(ch)){
-                mp2.put(ch,mp2.get(ch)+1);
-            }
-            else{
-                mp2.put(ch,1);
-            }
+            mp2.put(ch,mp2.getOrDefault(ch,0)+1);
         }
         return mp1.equals(mp2);
     }
