@@ -7,31 +7,29 @@ class Solution {
         }
         int i=0;
         int j=0;
-        int n=s.length();
-        int k=p.length();
+        int n= s.length();
+        int m=p.length();
         while(j<n){
             char ch= s.charAt(j);
+
             if(mp.containsKey(ch)){
                 mp.put(ch,mp.get(ch)-1);
             }
 
-            if(j-i+1==k){
-                // check all freq zero
+            if(j-i+1 ==m){
+                // chck all freq
                 boolean valid=true;
-
-                for(int val : mp.values()){
+                for(int val: mp.values()){
                     if(val!=0){
-                        valid=false;
+                        valid= false;
                         break;
                     }
                 }
-
                 if(valid){
                     ans.add(i);
                 }
 
-                char left= s.charAt(i);
-
+                char left=s.charAt(i);
                 if(mp.containsKey(left)){
                     mp.put(left,mp.get(left)+1);
                 }
